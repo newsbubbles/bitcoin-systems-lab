@@ -3,6 +3,7 @@ const source=await fs.readFile('dist/server/index.js','utf8');
 const W=(await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'))).default;
 const req=async(path,body)=>{const r=await W.fetch(new Request('https://example.com'+path,body===undefined?{}:{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}));return {status:r.status,value:await r.json()}};
 let d=await req('/api/v1/describe');assert.equal(d.status,200);assert.equal(Object.keys(d.value.parameters).length,28);console.log("schema: 28 parameters");
+assert.match(d.value.semantics.derivatives,/no automatic mark-to-market/);assert.match(d.value.parameters.oi0.description,/not marked exchange open interest/);
 let i=await req('/api/v1/invariants');assert.equal(i.value.passed,true);console.log('invariants:',i.value.checks.map(x=>x.name).join(', '));
 let payload={scenario:{preset:"capitulation"},seeds:[1,2,3,4,5,6,7,8,9,10]};let e=await req('/api/v1/ensemble',payload);assert.equal(e.status,200);assert.equal(e.value.runs.length,10);assert.deepEqual(e,await req('/api/v1/ensemble',payload));console.log("10-seed deterministic ensemble: median=",e.value.distribution.price_return_pct.median);
 let c=await req('/api/v1/compare',{a:{preset:'otc'},b:{preset:'otc',overrides:{leak:50}},seeds:[1,2,3]});assert.equal(c.status,200);assert.ok(c.value.distribution_delta.min>0);console.log("paired OTC leakage effect",c.value.distribution_delta);

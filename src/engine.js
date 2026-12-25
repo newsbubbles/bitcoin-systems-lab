@@ -28,7 +28,7 @@ const initDefs=[
  ["price0","Starting price",10000,150000,500,45000,"USD","Editable common starting price."],
  ["rc0","Initial realized price",10000,120000,500,49500,"USD","Initial estimated average last-move price."],
  ["ex0","Exchange custody overlay",.5,6,.1,3.5,"M BTC","Separate custody layer; beneficial ownership unchanged."],
- ["oi0","Starting bilateral futures OI",1,75,1,20,"$B","Each open contract has a long and a short. Gross exposure is distinct from ownership."],
+ ["oi0","Starting bilateral futures OI",1,75,1,20,"$B","Synthetic fixed-dollar bilateral exposure stock, not marked exchange open interest. Changes with modeled exposure creation/closure and forced exits, not price alone; distinct from BTC quantity and ownership."],
  ["net0","Vulnerable long-side share",10,90,5,50,"%","Relative vulnerability, not unequal outstanding futures notional."],
  ["issuance","New BTC issuance",0,600,25,450,"BTC/day","Simplified constant subsidy / block rate."],
  ["days","Scenario duration",1,180,1,30,"days","Run bounded discrete daily steps."],
