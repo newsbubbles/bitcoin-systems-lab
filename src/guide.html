@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bitcoin Systems Lab · Agent API</title><link rel="stylesheet" href="/style.css"><style>main{max-width:850px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#101c23;border:1px solid #2d3e47;border-radius:8px;padding:15px;font-size:.9rem}section{margin:16px 0}code{color:#bcff85}h2{margin-top:18px}</style></head><body><main><p><a href="/">Bitcoin Systems Lab</a></p><div class="eyebrow">AGENT-FIRST / V0.3</div><h1>Research API</h1><p>Use the deterministic engine to make and challenge conditional claims. The browser dashboard uses the same simulation source. Every endpoint is authenticated by this private Site's access policy.</p><section class="panel"><h2>Start with the model contract</h2><p><a href="/api/v1/describe">GET /api/v1/describe</a> exposes all 28 parameters, exact ranges, units, presets, metric names, limits and provenance rules. <a href="/api/v1/invariants">GET /api/v1/invariants</a> checks conservation, seed determinism and zero-impact OTC/custody demonstrations.</p><p>Programmatic MCP uses <code>POST /mcp</code>. Install/connect the Site's generated personal Plugin in ChatGPT or Codex. Direct REST is also available behind authenticated Site access.</p></section><section class="panel"><h2>Run the same scenario with ten seeds</h2><pre>POST /api/v1/ensemble
+{
+  "scenario": {
+    "preset": "capitulation",
+    "overrides": {"days": 30}
+  },
+  "seeds": [1,2,3,4,5,6,7,8,9,10]
+}</pre><p>Returns one summary per seed and min, median, percentiles, maximum and dispersion. Equivalent settings and seed always reproduce the same path.</p><h2>Compare an intervention</h2><pre>POST /api/v1/compare
+{
+  "a": {"preset":"otc"},
+  "b": {"preset":"otc","overrides":{"leak":50}},
+  "seeds":[1,2,3,4,5,6,7,8,9,10],
+  "metric":"price_return_pct"
+}</pre><p>Both arms use common random seeds, isolating the effect of one changed assumption. The same method supports sweeps at <code>POST /api/v1/sweep</code>.</p><h2>Falsify a causal hypothesis</h2><pre>POST /api/v1/benchmark
+{
+  "base":{"preset":"capitulation"},
+  "intervention":{"depth":1000},
+  "nuisance":{"retail":[-300,-50],"lev":[4,20]},
+  "metric":"max_drawdown_pct",
+  "direction":"decrease",
+  "trials":30,
+  "seed":17
+}</pre><p>Tests the directional claim over a declared synthetic distribution, returns pass fraction, delta distribution, and explicit counterexamples. A pass fraction is not a market probability.</p><h2>Does a smell beat a baseline?</h2><pre>POST /api/v1/signal-benchmark
+{
+  "rule": {
+    "feature":"depth_usd_m","operator":"lt","threshold":200,
+    "p_true":0.65,"p_false":0.25
+  },
+  "observation_day":5,"horizon_days":10,
+  "drawdown_pct":10,"trials_per_split":50,
+  "seed":131
+}</pre><p>Measures a fixed rule's probability calibration with a Brier score on a separate test ensemble, compared against the event rate from calibration cases. Don't repeatedly tune against a held-out set. This assesses whether a signal works inside a specific modeled world, not whether it works in the real market.</p></section><section class="panel"><h2>Forward paper experiments</h2><p><code>declare_forecast</code> and <code>score_forecast</code> freeze a binary event, declared probability, baseline, target time and observation window. The caller must persist the declaration and receipt before the outcome. <code>open_paper_account</code> and <code>advance_paper_account</code> return simulated balance states from sourced, strictly later prices with explicit paper fees and slippage. No execution, private financial data, or persistence of agent memory. HTTP and MCP responses include receipt metadata; server logs contain timestamps, operation name/version, status and input/output fingerprints, not payload contents. Fingerprints are reproducibility identifiers, not cryptographic signatures or immutable proof. Harnesses own the hypotheses, data snapshots, ledger, skills and lessons.</p><p>Call <a href="/api/v1/describe">describe_model</a> for the exact input and operation catalog. All validation/semantic errors include code, field where available, message, and a hint.</p></section><section class="panel"><h2>Data provenance</h2><p>Agents supply researched observations separately from assumptions. Every parameter is labeled an assumption unless source-stamped evidence is provided. Even then, the API does not independently verify the source. Example: an ETF flow estimate is not literally aggressive spot demand; explicitly map it as a proxy.</p><pre>{
+ "preset":"neutral",
+ "overrides":{"etf":100},
+ "parameter_evidence":{
+   "etf":{"classification":"proxy","value":100,"unit":"$M/day",
+    "as_of":"2026-12-24","source_url":"https://farside.co.uk/btc/",
+    "note":"Illustrative assumed transmission, not measured spot executions"}
+ },
+ "observations":[{"metric":"US spot ETF flows","value":281.7,
+ "unit":"USD million","as_of":"2026-12-24",
+ "source_url":"https://farside.co.uk/btc/","classification":"provider_estimate"}]
+}</pre><p>OTC activity, owner classification, effective leverage, dealer hedging and price impact remain uncertain; sample across plausible ranges instead of pretending to observe them. No orders, account connections or trading permissions are exposed.</p></section></main></body></html>
