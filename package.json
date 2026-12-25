@@ -1,1 +1,1 @@
-{"name":"bitcoin-systems-lab","private":true,"version":"0.3.0","type":"module","scripts":{"build":"node scripts/build.mjs","test":"node scripts/build.mjs && node scripts/test.mjs","start":"node scripts/server.mjs","op":"node scripts/cli.mjs"},"engines":{"node":">=20"}}
+{"name":"bitcoin-systems-lab","private":true,"version":"0.4.0","type":"module","scripts":{"build":"node scripts/build.mjs","test":"node scripts/build.mjs && node scripts/test.mjs","start":"node scripts/server.mjs","op":"node scripts/cli.mjs"},"engines":{"node":">=20"}}

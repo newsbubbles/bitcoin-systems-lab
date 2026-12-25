@@ -1,6 +1,7 @@
+import { relationshipOps, RelationshipError } from "./relationships.js";
 import { clamp, sum, definitions, initDefs, def, presets, rng, simulate } from "./engine.js";
 /* Agent interface: pure, deterministic experiments; no execution or trading capabilities. */
-const VERSION="0.3.0";
+const VERSION="0.4.0";
 const paramDefs=Object.fromEntries([...definitions.flatMap(g=>g[1]),...initDefs].map(d=>[d[0],{label:d[1],min:d[2],max:d[3],step:d[4],default:d[5],unit:d[6],description:d[7]}]));
 const metricNames=["price_return_pct","max_drawdown_pct","realized_cap_change_pct","institutional_btc_change","exchange_custody_change_btc","total_forced_exit_usd_m","peak_forced_exit_usd_m","end_depth_usd_m","end_oi_usd_m","end_price_usd","end_realized_cap_usd"];
 const disclaimer="Synthetic scenario outcomes, not market forecasts or calibrated market probabilities. Hidden inputs and coefficients are assumptions. No trading execution.";
@@ -109,6 +110,7 @@ const quoteSchema=schema({value:{type:"number",minimum:0.01,description:"Observe
 const forecastSchema=schema({made_at:{type:"string",description:"ISO declaration timestamp (record before outcome)."},target_at:{type:"string",description:"ISO future target timestamp."},threshold_usd:{type:"number",minimum:0.01,description:"Predeclared BTC/USD level for the binary event."},operator:{type:"string",enum:["gte","lte"],description:"Event is price at or above / below the threshold."},probability:{type:"number",minimum:0,maximum:1,description:"Declared event probability before observing outcome."},baseline_probability:{type:"number",minimum:0,maximum:1,description:"Fixed baseline probability chosen ex ante, default 0.5."},reference_quote:quoteSchema,hypothesis:{type:"string",description:"Short user-authored hypothesis statement, optional."},max_lateness_seconds:{type:"integer",minimum:0,maximum:86400,description:"Allowed observation delay after target, default 3600 seconds."}},["made_at","target_at","threshold_usd","operator","probability","reference_quote"]);
 const accountSchema=schema({cash_usd:{type:"number",minimum:0,description:"Simulated cash carried from prior state."},btc:{type:"number",minimum:0,description:"Simulated BTC carried from prior state."},initial_usd:{type:"number",minimum:0.01,description:"Initial paper bankroll."},as_of:{type:"string",description:"Last observation timestamp."},last_quote:quoteSchema,peak_equity_usd:{type:"number",minimum:0.01,description:"Highest paper equity observed."},cumulative_cost_usd:{type:"number",minimum:0,description:"Cumulative modeled costs."},steps:{type:"integer",minimum:0,description:"Number of completed paper steps."}},["cash_usd","btc","initial_usd","as_of","last_quote","peak_equity_usd","cumulative_cost_usd","steps"]);
 const opDefs=[
+ ...relationshipOps,
  {name:"describe_model",description:"Get the deterministic engine schema, assumptions, units, presets, metric definitions, evidence format and limits.",inputSchema:schema({}),call:describe},
  {name:"run_scenario",description:"Run one scenario with one seed and optional daily path; outputs simulated ownership, flow, price and provenance.",inputSchema:schema({scenario:scenarioSchema,include_path:{type:"boolean"}}),call:runApi},
  {name:"run_ensemble",description:"Run the exact same scenario across 1–100 specified seeds and report quantiles, full per-seed outcomes and deterministic dispersion.",inputSchema:schema({scenario:scenarioSchema,seeds:seedSchema,include_final:{type:"boolean"}}),call:ensembleApi},
@@ -145,5 +147,5 @@ function assertSchema(v,s,path="$"){
 const operations=Object.freeze(Object.fromEntries(opDefs.map(o=>[o.name,Object.freeze(o)])));
 function listOperations(){return Object.values(operations).map(({call,...meta})=>meta)}
 function executeOperation(name,input={}){const op=operations[name];if(!op)throw new OperationError("UNKNOWN_OPERATION",name,"Unknown operation "+name,"Use listOperations or MCP tools/list to discover supported operations.");assertSchema(input,op.inputSchema);return op.call(input)}
-function errorJSON(e){return e instanceof OperationError?e.toJSON():{code:"OPERATION_ERROR",field:null,message:e?.message??"Unknown failure",hint:"Check input against describe_model, then retry. If it persists, report this failure."}}
+function errorJSON(e){return (e instanceof OperationError||e instanceof RelationshipError)?e.toJSON():{code:"OPERATION_ERROR",field:null,message:e?.message??"Unknown failure",hint:"Check input against describe_model, then retry. If it persists, report this failure."}}
 export { VERSION, operations, listOperations, executeOperation, errorJSON, OperationError, fingerprint };

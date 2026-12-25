@@ -5,6 +5,7 @@ An agent-first, deterministic Bitcoin market-mechanics instrument. Explore causa
 ## Separation of concerns
 
 - `src/engine.js`: pure seeded market state transition engine; ownership conservation, issuance, OTC transfers, custody overlay, spot pressure, depth/refill, leveraged exposure, liquidations, modeled realized cap.
+- `src/relationships.js`: versioned declarative relationship library and fit, inverse, composition and masked-target evaluation routines.
 - `src/ops.js`: canonical operation registry. Each op has a JSON Schema with typed, documented, bounded parameters. The same `executeOperation(name, input)` entry point is used by programmatic callers and transport adapters. Errors are structured (`code`, `field`, `message`, `hint`, `details`).
 - `src/api.js`: thin HTTP and MCP adapters. Operation receipts and metadata-only logging, no private state persistence.
 - `src/ui.js`: optional diagnostic dashboard using the same transition source. It is not the source of truth or required to operate the engine.
@@ -59,6 +60,34 @@ const contrast = executeOperation('compare_scenarios', {
 | `check_invariants` | Conservation, determinism, isolated OTC/custody effects and depth response |
 
 HTTP at `/api/v1/describe` (GET), `/api/` (guide), and POST operations listed in schema. JSON-RPC MCP at POST `/mcp` (tools/list, tools/call). The loopback server is deliberately local; add proper authentication and access controls before exposing a self-hosted server. No OpenAI or other proprietary credentials are required to use this source.
+
+## Relationship research (v0.4)
+
+A growing graph of small functions, not a monolithic price prediction model. Accounting identities are labeled as definitions/conditional identities. Hypotheses such as local depth/impact are separate and **unvalidated** until evidence supports them. Each built-in has an expression, declared variables and units, bounds, version, assumptions and provenance notes.
+
+| Op | Purpose |
+|---|---|
+| `list_relationships` | Nine built-in identities and candidate relationships |
+| `evaluate_relationship` | Compute a factor using unit-tagged values; optional source, date, scope and evidence classification |
+| `solve_relationship` | Bounded numerical inverse for one missing input; returns possible roots/flat intervals and explicit limitations |
+| `compose_relationships` | Forward chain factors, preserve supplied observations, check residuals and report conflicts/unresolved variables |
+| `fit_relationship` | Deterministic grid search for coefficients on training rows only |
+| `benchmark_relationship` | Score frozen factor on disjoint observed targets, compare predeclared baseline, expose errors/counterexamples |
+
+For example, recover realized price from realized capitalization and a matching priced supply:
+```js
+const solution = executeOperation("solve_relationship", {
+  relationship: "realized_price_identity",
+  missing: "realized_price_usd_per_btc",
+  values: { priced_supply_btc: { value: 20000000, unit: "BTC" }},
+  target: { value: 1e12, unit: "USD" },
+  range: [10000, 100000]
+});
+```
+
+Composition uses shared variable names with compatible units. It only performs forward closure; it is not a general Bayesian or nonlinear graph solver. Numerical inversion checks sampled brackets, not global uniqueness; tangent roots, narrow branches or discontinuities can be missed. Conflicts make downstream results provisional. Only match accounting identities on the same fixing and scope. Caller-supplied custom candidates use a bounded arithmetic expression tree (no arbitrary code). Save the returned declarative specification, frozen coefficient set, training IDs, independent residuals and conditions of failure in the caller's harness or a reviewed versioned source record. The registry never auto-promotes one test into truth.
+
+A missing relationship discovered by the real-data diagnostic was gross repricing: realized-cap delta is gross moved volume times the difference between weighted old and new cost bases, plus issuance/removal/revisions. A second accounting bridge uses unadjusted realized profits minus losses and explicitly accounted other revaluation. These are conditional definitions, **not** independent directional market signals. Cross-provider scope or timestamp differences can create residuals. Realized profits/losses may come from same-owner custody movements, not actual trades.
 
 ## Evidence discipline
 
