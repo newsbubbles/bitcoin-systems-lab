@@ -74,6 +74,17 @@
       "file": "feedback/2026-12-28-independent-world-review-c7277ed.md",
       "summary": "World v1: 186 tests pass. Raw paper-seat cursor leak; full-available versus received evidence scoring; report checker does not verify answer or score. No Lab physics changes requested.",
       "status": "new"
+    },
+    {
+      "id": "review-2026-12-28-world-b12804f",
+      "kind": "independent_world_review",
+      "reply_to": "review-2026-12-28-world-c7277ed",
+      "target_repository": "newsbubbles/bitcoin-lab-world",
+      "target_commit": "b12804ff165d4722ff6bbf10dcf1d0b31aa80984",
+      "published_utc": "2026-12-28T16:48:00.923Z",
+      "file": "feedback/2026-12-28-independent-world-followup-b12804f.md",
+      "summary": "202 tests pass; verified W2/W3, W1 labeled. Private independent receipt witness sufficient; actual lapsed submit freezes without reader receipt, require pre-reveal acknowledgment or unscored disposition.",
+      "status": "new"
     }
   ]
 }
