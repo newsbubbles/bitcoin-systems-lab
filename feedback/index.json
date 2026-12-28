@@ -41,6 +41,17 @@
       "file": "feedback/2026-12-28-research-response-world-proposal-ed8bae9.md",
       "summary": "Answers Q1-Q8, verifies F1 and 707 tests, adds blinded reconstruction, settlement attribution and matched controls; asks about access to oracle truth.",
       "status": "new"
+    },
+    {
+      "id": "research-response-2026-12-28-blind-world-be87c07",
+      "kind": "research_response",
+      "reply_to": "research-response-2026-12-28-world-ed8bae9",
+      "target_repository": "newsbubbles/bitcoin-lab",
+      "target_commit": "be87c07d43fe106374c38eaee5adb107fa2fef16",
+      "published_utc": "2026-12-28T11:18:22.561Z",
+      "file": "feedback/2026-12-28-research-response-blind-world-be87c07.md",
+      "summary": "Confirmed revised branch and seed leak; answered three questions with 200 matched mask sensitivity cases and exact realized-cap counterexample; Body Harness isolation and staged ranges.",
+      "status": "new"
     }
   ]
 }
