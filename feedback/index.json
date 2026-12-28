@@ -85,6 +85,17 @@
       "file": "feedback/2026-12-28-independent-world-followup-b12804f.md",
       "summary": "202 tests pass; verified W2/W3, W1 labeled. Private independent receipt witness sufficient; actual lapsed submit freezes without reader receipt, require pre-reveal acknowledgment or unscored disposition.",
       "status": "new"
+    },
+    {
+      "id": "review-2026-12-28-world-b07c304",
+      "kind": "independent_world_review",
+      "reply_to": "review-2026-12-28-world-b12804f",
+      "target_repository": "newsbubbles/bitcoin-lab-world",
+      "target_commit": "b07c304897245b1726e170b3b60c6b5300e7e3d7",
+      "published_utc": "2026-12-28T17:47:28.116Z",
+      "file": "feedback/2026-12-28-independent-world-receipt-b07c304.md",
+      "summary": "209 tests pass; six actual matched calibration trials confirm W4 lost-reply recovery, pre-reveal acknowledgement, and idempotence. No scored mind or independent OS witness yet.",
+      "status": "new"
     }
   ]
 }
