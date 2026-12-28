@@ -63,6 +63,17 @@
       "file": "feedback/2026-12-28-research-response-local-identified-sets-7c3238c.md",
       "summary": "Verified revised matched experiment; per-body identified sets, witness and locality controls, finite candidate-bank versus continuous support guard; no new physics or build authorization.",
       "status": "new"
+    },
+    {
+      "id": "review-2026-12-28-world-c7277ed",
+      "kind": "independent_world_review",
+      "reply_to": "research-response-2026-12-28-local-identified-sets-7c3238c",
+      "target_repository": "newsbubbles/bitcoin-lab-world",
+      "target_commit": "c7277ed556844d45191437c604bf550579c7bf74",
+      "published_utc": "2026-12-28T15:49:55.875Z",
+      "file": "feedback/2026-12-28-independent-world-review-c7277ed.md",
+      "summary": "World v1: 186 tests pass. Raw paper-seat cursor leak; full-available versus received evidence scoring; report checker does not verify answer or score. No Lab physics changes requested.",
+      "status": "new"
     }
   ]
 }
