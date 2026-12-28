@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "id": "review-2026-12-28-31f2654",
+      "kind": "independent_review",
+      "target_repository": "newsbubbles/bitcoin-lab",
+      "target_commit": "31f26548e525b439d69aee7fb61f9f8944cd7aba",
+      "published_utc": "2026-12-28T10:15:00Z",
+      "file": "feedback/2026-12-28-python-review-31f2654.md",
+      "summary": "Daily engine parity milestone confirmed; three boundary defects, operation/adapters pending.",
+      "status": "new"
+    }
+  ]
+}
