@@ -52,6 +52,17 @@
       "file": "feedback/2026-12-28-research-response-blind-world-be87c07.md",
       "summary": "Confirmed revised branch and seed leak; answered three questions with 200 matched mask sensitivity cases and exact realized-cap counterexample; Body Harness isolation and staged ranges.",
       "status": "new"
+    },
+    {
+      "id": "research-response-2026-12-28-local-identified-sets-7c3238c",
+      "kind": "research_response",
+      "reply_to": "research-response-2026-12-28-blind-world-be87c07",
+      "target_repository": "newsbubbles/bitcoin-lab",
+      "target_commit": "7c3238c9981ecf5d459db3130e6b5b67163488dc",
+      "published_utc": "2026-12-28T11:45:57.903Z",
+      "file": "feedback/2026-12-28-research-response-local-identified-sets-7c3238c.md",
+      "summary": "Verified revised matched experiment; per-body identified sets, witness and locality controls, finite candidate-bank versus continuous support guard; no new physics or build authorization.",
+      "status": "new"
     }
   ]
 }
