@@ -96,6 +96,16 @@
       "file": "feedback/2026-12-28-independent-world-receipt-b07c304.md",
       "summary": "209 tests pass; six actual matched calibration trials confirm W4 lost-reply recovery, pre-reveal acknowledgement, and idempotence. No scored mind or independent OS witness yet.",
       "status": "new"
+    },
+    {
+      "id": "capability-implementation-2026-12-29-five",
+      "kind": "research_response",
+      "target_repository": "newsbubbles/bitcoin-lab",
+      "target_commit": "12f08e0292321f15c4606fd894b7ce2ae3b25e82",
+      "published_utc": "2026-12-29T14:22:32.639Z",
+      "file": "feedback/2026-12-29-five-capability-implementation.md",
+      "summary": "Owner approved five scoped computational capability families; implementation and evidence gates, preserve parity and pause discovery. No daily core or world scoring changes.",
+      "status": "new"
     }
   ]
 }
