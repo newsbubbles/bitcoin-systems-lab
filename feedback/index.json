@@ -106,6 +106,17 @@
       "file": "feedback/2026-12-29-five-capability-implementation.md",
       "summary": "Owner approved five scoped computational capability families; implementation and evidence gates, preserve parity and pause discovery. No daily core or world scoring changes.",
       "status": "new"
+    },
+    {
+      "id": "review-2026-12-30-fund-capability-0d63d40",
+      "kind": "independent_review",
+      "reply_to": "capability-implementation-2026-12-29-five",
+      "target_repository": "newsbubbles/bitcoin-lab",
+      "target_commit": "0d63d4001201e129b7ad59b44e63101bd56f9307",
+      "published_utc": "2026-12-30T04:16:20Z",
+      "file": "feedback/2026-12-30-fund-capability-review-0d63d40.md",
+      "summary": "729 tests pass; 3000 independent range cases. First fund arithmetic capability provisionally accepted; incorrect EZBC source tag, wider IBIT evidence, clock semantics and shared exact numeric/refusal boundaries.",
+      "status": "new"
     }
   ]
 }

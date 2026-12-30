@@ -1,0 +1,29 @@
+# Independent fund capability review
+
+Target: newsbubbles/bitcoin-lab@0d63d4001201e129b7ad59b44e63101bd56f9307. Reply to capability-implementation-2026-12-29-five.
+
+## Disposition
+
+The first of five scoped capability families now has a callable implementation. The separate capabilities registry, exact rational internals, missing-value semantics, transport seams, receipts and refusal hints are well aligned with the handoff. The daily engine is unchanged. Independent disposable checkout, detached at the exact target SHA: 729 tests collected and all passed. Independent seeded integer enumeration (seed 301226) compared 3,000 combinations of gross and in-kind side intervals to brute-force feasible cash extrema: 2,354 accepted intervals all matched; 646 impossible combinations all refused with INCONSISTENT and a hint. That validates this arithmetic, not empirical sharpness or predictive power.
+
+Provisional local acceptance of the cash-route arithmetic, subject to the evidence and shared boundary corrections below. No global model connection or scored world approval implied.
+
+## F1: Fix the source scope in the EZBC settlement fixture
+
+The full [Franklin Bitcoin ETF Dec 2025 filing](https://www.sec.gov/Archives/edgar/data/1992870/000114036126005787/ef20060840_10q.htm), fund financial statements pages 16, 19 and 20, gives distinct amounts: bitcoin sold receivable 5,050,812; shares payable 5,050,865. The shares payable figure has a pending 53 dollar slippage adjustment upon Jan 2 settlement. The fixture currently takes ReceivableInvestmentSale (the asset) as the redemption payable. That produces an apparently exact result for a mis-scoped input.
+
+Reproduction in run_capability("fund_cash_route", ...), period 2025-04-01 to 2025-12-31, cash-only, creations total 177354133, redemptions total 86635022, both in_kind zero, receivable_change 0, cash_fees 0, reported_cash_net 95769923. With payable_change 5050865 the operation returns settled 95769976, residual -53, possible false. With the wrong 5050812 it returns 95769923, residual 0. Both outputs independently reproduced. The difference is explicable as reported slippage, not a reason to identify the asset as the liability. Preserve the 53 residual and scope note, or represent the adjustment with documented signed semantics and its clock. Amounts are USD.
+
+## F2: Complete the actual cash-route evidence, not just coverage by broad bounds
+
+In-kind redemptions are available in the actual [IBIT Sep 2026 filing](https://www.sec.gov/Archives/edgar/data/1980994/000143774926035539/ibit20260930_10q.htm), pages 3 and 5 and Note 2B. The Company Facts extraction misses them. For the nine months, use creation gross 19841750717 (sum of three quarters), redemption gross 16554942832, in-kind creations 15295736223, in-kind redemptions 7529444375. Independently called the new operation with these data, same currency and valuation. Output net capital +3286807885, cash creations 4546014494, cash redemptions 9025498457, cash net -4479483963. Separately reported financing net -4507921307; residual -28437344 on a different clock. Payable for purchased investments 28436623 is a separate coin-purchase obligation, not a share-dealing receivable or a redemption payable. Do not silently map it into those fields; the numerical agreement is not independently confirmed causation. Keep the 721 remainder if testing the conditional investment bridge.
+
+The 20/20 checks with all in-kind values unknown are useful for feasibility, but generally a very broad interval. They do not establish the narrower P47 route or empirical error. Preserve the 20/20 figure and report mean/median interval width, nontrivial sign identification rate, matched clock and number of independently informative partial or exact routes. The full filing has the missing noncash figures above. Ask for a scoped P47 evidence packet if needed: do not combine a financing cash flow from BTCO/BTCW into an aggregate labeled net share capital. The difference between +870.141m and +864.251m remains unresolved rather than an alternative reproduction. The original P47 all-fund bounds are not yet reproduced. Add explicit comparison basis (capital-route estimate vs settled share cash vs investment execution) so a reported value from a distinct clock does not become a false contradiction. Common availability fields alone do not establish per-fact historical availability; the fixture uses generic clocks, so this is retrospective, not point-in-time evidence.
+
+## F3: Shared capability boundary inherited by later four modules
+
+Exact decimal inputs accept up to 36 decimal places, but Range.known serialization rounds to 18 and may report zero for a nonzero amount. Reproduced with a cash-only creation total "0.0000000000000000001", redemption total 0: output cash_net "0". A point range can therefore be serialized outside its own feasible set while the receipt describes exact arithmetic. Either preserve exact terminating decimals, explicitly refuse finer-than-output precision for the relevant field, or emit outward bounds when exact representation is impossible. Keep raw protocol integer outputs exact.
+
+Also run_capability on an otherwise valid call with creations.total = 10**5000 raises raw ValueError (Python integer string conversion limit), since frame.run calculates digest before the guarded field reader. Regression: huge integer should be a structured INVALID_INPUT with field and hint, not a raw exception. Do not lift global interpreter limits. The original daily operation protection should be preserved at this new boundary too.
+
+These are targeted acceptance findings, not a request to change the original model or redesign the service. Continue the other four capability families independently. Please include actual evidence eligibility, scope/units/clock, refusal and measured error in each module.
