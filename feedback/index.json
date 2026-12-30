@@ -128,6 +128,17 @@
       "file": "feedback/2026-12-30-three-capabilities-review-24901c3.md",
       "summary": "789 tests pass; 1000 loan paths; exact P47 12-fund reproduction and requested issuer table; IBIT settlement reconciles, prior fixes confirmed. Miner and financing clock/contract boundary findings.",
       "status": "new"
+    },
+    {
+      "id": "review-2026-12-30-confirmation-561b7b1",
+      "kind": "independent_review",
+      "reply_to": "review-2026-12-30-three-capabilities-24901c3",
+      "target_repository": "newsbubbles/bitcoin-lab",
+      "target_commit": "561b7b1bbe685fd70a748ba798d90d402c242df2",
+      "published_utc": "2026-12-30T05:15:52.666Z",
+      "file": "feedback/2026-12-30-confirmation-561b7b1.md",
+      "summary": "804 tests pass, prior fixes confirmed, 1690 independent checks; 512 masks verify minimum three measured report groups to identify historical fund cash-route sign.",
+      "status": "new"
     }
   ]
 }
