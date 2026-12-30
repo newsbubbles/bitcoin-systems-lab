@@ -150,6 +150,17 @@
       "file": "feedback/2026-12-30-pool-morpho-review-7eb9f61.md",
       "summary": "926 tests pass, all five callable; 56 separate pool compositions and 921 next-accrual window masks; negative liquidity and impossible followed-position bad-debt gaps.",
       "status": "new"
+    },
+    {
+      "id": "review-2026-12-30-five-capabilities-acceptance-f560fd3",
+      "kind": "independent_review",
+      "reply_to": "review-2026-12-30-pool-morpho-7eb9f61",
+      "target_repository": "newsbubbles/bitcoin-lab",
+      "target_commit": "f560fd3da442af5b1fa843f95f9451e59c2110c9",
+      "published_utc": "2026-12-30T06:16:18.951Z",
+      "file": "feedback/2026-12-30-five-capabilities-acceptance-f560fd3.md",
+      "summary": "949 tests pass; P1/M2 fixed, 1000 valid partial tick maps and local refusal checks. Accept five scoped families; one initial reported rate window supports 936 later conditional accruals and exact terminal state across three markets.",
+      "status": "new"
     }
   ]
 }
