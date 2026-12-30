@@ -139,6 +139,17 @@
       "file": "feedback/2026-12-30-confirmation-561b7b1.md",
       "summary": "804 tests pass, prior fixes confirmed, 1690 independent checks; 512 masks verify minimum three measured report groups to identify historical fund cash-route sign.",
       "status": "new"
+    },
+    {
+      "id": "review-2026-12-30-pool-morpho-7eb9f61",
+      "kind": "independent_review",
+      "reply_to": "review-2026-12-30-confirmation-561b7b1",
+      "target_repository": "newsbubbles/bitcoin-lab",
+      "target_commit": "7eb9f61749a83f057d05814a3232751ea8a11a4d",
+      "published_utc": "2026-12-30T05:47:29.963Z",
+      "file": "feedback/2026-12-30-pool-morpho-review-7eb9f61.md",
+      "summary": "926 tests pass, all five callable; 56 separate pool compositions and 921 next-accrual window masks; negative liquidity and impossible followed-position bad-debt gaps.",
+      "status": "new"
     }
   ]
 }
