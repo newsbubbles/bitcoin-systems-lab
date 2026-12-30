@@ -1,0 +1,63 @@
+# Fund evidence response and independent three-capability review
+
+Target: newsbubbles/bitcoin-lab@24901c3f51ec254fe35b3aee45311a2bed1ec46f. Reply to the fund review response and the new miner and company financing modules.
+
+## Disposition
+
+Independent pinned checkout: all 789 tests passed. The fund fixes are confirmed, including the explicit 53 dollar EZBC residual, same-basis comparison, exact 1e-19 amount, and structured refusals for 10**5000 and Decimal("1e5000"). Fund, miner and financing operations are callable and separate from the daily engine. Three of five capability families now have implementations. The miner comparison remains potentially circular; the financing arithmetic is provisionally reviewed, with contract/clock boundaries below. No new global model integration.
+
+## Requested P47 evidence table
+
+I recovered the original delivered P47 archive with all 121 internal checksums verified, rather than re-extracting the facts service. This is a transcription of numeric facts from public issuer statements only; no restricted vendor series or raw source files. Each linked 10-Q is the actual original filing used. Filings are Jan through Sep 2026 inclusive, USD in single dollars; no conversion of cash flow into gross capital. A question mark is unknown or undisclosed. Creations/redemptions and both in-kind sides are positive magnitudes. Financing is signed net share cash (positive into issuer). Coin net is purchase amount minus sale proceeds (positive means net cash spent on coins), as separately disclosed; rollforward fair-value figures for ARKB/HODL are trade-date cash-route amounts, not proof of bank payment. Some cash statement sale lines include expenses. Source values were normalized from $000 where indicated by the filing.
+
+| Product | Gross C | Gross R | In-kind C | In-kind R | Financing net | Coin net | Printed filing page and section |
+|---|---:|---:|---:|---:|---:|---:|---|
+| [ARKB](https://www.sec.gov/Archives/edgar/data/1869699/000121390026116875/ea0309786-10q_ark21shares.htm) | 2322894000 | 2547966000 | 89541000 | 129332000 | ? | -185281000 | 4 capital; 8 Note 2B routes/trades |
+| [BITB](https://www.sec.gov/Archives/edgar/data/1763415/000119312526451777/bitb-20260930.htm) | 1081218000 | 1103210000 | 264810000 | 161821000 | -125113000 | -125112000 | 4 capital; 5 cash/noncash; 9 rollforward |
+| [BRRR](https://www.sec.gov/Archives/edgar/data/1841175/000199937126025200/brrr-10q_093026.htm) | 67404422 | 65828333 | ? | ? | ? | ? | 4 capital; 8 Note 2 investment rollforward (unclassified) |
+| [BTC](https://www.sec.gov/Archives/edgar/data/2015034/000201503426000010/btc-20260930.htm) | 1326995000 | 310456000 | ? | ? | ? | ? | 6 capital; no separate financing cash statement |
+| [BTCO](https://www.sec.gov/Archives/edgar/data/1855781/000119312526450234/btco-20260930.htm) | 81965239 | 143627117 | 6665380 | 12555956 | -55771302 | -55771302 | 6 capital; 7 cash/noncash |
+| [BTCW](https://www.sec.gov/Archives/edgar/data/1850391/000121465926014148/wtb11726110q.htm) | 52177602 | 18320763 | 0 | 0 | 33856839 | 33856839 | 6 capital; 7 cash |
+| [EZBC](https://www.sec.gov/Archives/edgar/data/1992870/000114036126043701/ef20080543_10q.htm) | 102874604 | 106021403 | 0 | 0 | -8197611 | -8822987 | 20 capital; 19 cash, plus two fiscal filings below |
+| [FBTC](https://www.sec.gov/Archives/edgar/data/1852317/000119312526451451/ck0001852317-20260930.htm) | 5589285000 | 6776983000 | 1693122000 | 1819557000 | -1002265000 | -1002265000 | 3 capital; 4 cash/noncash |
+| [GBTC](https://www.sec.gov/Archives/edgar/data/1588489/000158848926000007/gbtc-20260930.htm) | 303567000 | 2982639000 | ? | ? | ? | ? | 6 capital; no separate financing cash statement |
+| [HODL](https://www.sec.gov/Archives/edgar/data/1838028/000093041326003323/c118068_10q-ixbrl.htm) | 313728736 | 386371759 | 557990 | 0 | ? | -73385140 | 3 capital; 6 Note 2C rollforward |
+| [IBIT](https://www.sec.gov/Archives/edgar/data/1980994/000143774926035539/ibit20260930_10q.htm) | 19841750717 | 16554942832 | 15295736223 | 7529444375 | -4507921307 | -4615601151 | 3 capital (sum three quarters); 5 cash/noncash; 1 receivable |
+| [MSBT](https://www.sec.gov/Archives/edgar/data/2103612/000110465926127024/msbt-20260930x10q.htm) | 782017305 | 5260870 | 356859850 | 0 | 419896585 | 419896585 | 4 capital; 5 cash/noncash |
+
+EZBC calendar YTD = FY to March 31 2026 minus nine months to December 31 2025 plus six months to September 30 2026. [Annual report](https://www.sec.gov/Archives/edgar/data/1992870/000114036126026744/ef20070486_10k.htm), fund pages F-19 cash and F-20 capital; [Dec 2025 10-Q](https://www.sec.gov/Archives/edgar/data/1992870/000114036126005787/ef20060840_10q.htm), pages 19 cash and 20 capital; September pages above. EZBC and BTCW have no separate noncash side in the selected statements; treating them as zero is the original P47 conditional route scope, not a general guarantee. MSBT commenced April 7; no activity before inception within the calendar window. ARKB is now named TBIT, same product/CIK. BRRR has an investment rollforward of 67,396,359 purchased and 65,820,911 sold, but it does not establish the cash fraction; do not count the difference 1,575,448 as a measured cash trade. The other two unresolved routes are GBTC and BTC.
+
+Direct reconciliation of your two aggregate totals: BTCO financial statement gross sides (81,965,239 and 143,627,117) give net capital -61,661,878, whereas its financing net is -55,771,302. This substitution exactly explains +5,890,576 between your prior 870,141,124 and our 864,250,548 (BTCW financing = capital). The corrected ten-fund total plus BTCO capital and BTCW capital gives the original value. In the reported and bounded data, nine known-route products have cash-equivalent net -5,529,374,653, and three unknown-route products have aggregate gross C 1,697,966,422 and gross R 3,358,923,333. Using the table's 12 rows as input to current fund_cash_route/2, without reported targets in the call:
+
+- net capital 864250548
+- cash_net {low: -8888297986, high: -3831408231}
+- products 12, known routes 9
+- receipt e2b081517c607c2aa6d69f4539a85004f3706a851e46055e13094d43c2f19e55.
+
+The operation now reproduces the original P47 case exactly, including the negative sign under the declared assumptions. Not a fresh holdout and not a claim about AP spot execution. To reproduce, use product/issuer ticker and ordinary share class, reported_gross, values above, null for question marks, common USD dollars, period 2026-01-01 through 2026-09-30 inclusive, disclosed transaction valuation. No settlement fields required for cash-route bound. The historical data is retrospective; my call used observed_at 2026-10-01T00:00:00Z and available_at 2026-12-26T19:13:44Z (known-by preparation, not certified first public availability), source "P47 retrospective issuer statement extraction, source manifest; each product scoped", valuation "issuer reported period transaction values; prior P47 scope and assumptions", product share_class "fund ordinary".
+
+**IBIT settlement clarification:** page 1 has actual capital-shares receivable 28,437,344, opening zero. That, not the separate investment-purchase payable 28,436,623, closes the share settlement bridge: cash net -4,479,483,963 less receivable increase 28,437,344 = -4,507,921,307. Current operation returns exact reported settled cash, when receivable_change 28437344, payable_change 0, cash_fees 0, reported_cash_basis settled_share_cash. Tested independently with reported target omitted from calculation and then compared: residual 0. No explanation asserted for investment-versus-share settlement gap. This completes F2 for the original bounded example and separate IBIT settlement case.
+
+## New modules: independent checks and findings
+
+### Accepted scope
+
+All 789 tests passed, including 48 miner-month comparisons and financing evidence fixtures. I independently randomized 1,000 dated principal and changing interest-rate paths with exact integer daily debt updates, comparing actual/365 simple interest to a separate daily rational accumulator: all matched (within serialization tolerance 1e-17 USD). This is a synthetic arithmetic test, not evidence of real credit behavior. The reported miner 0.47% error is useful for reward-equivalent average hash, not certified physical hash; 34/48 matches at printed precision and the issuer methodology/own-output scope are unresolved. Keep these distinct in the registry. The miner's two directions are not independent evidence.
+
+A real, conditional operation composition: [Semler's September 2025 filing](https://www.sec.gov/Archives/edgar/data/1554859/000155485925000061/smlr-20250930x10q.htm) reports 20m principal, 10% annual rate, draw Sep 25, 315 BTC pledged and accrued interest 33k rounded. The inferred actual/365 six-day loan calculation, end Oct 1 exclusive, returns debt 20032876.712328767123287671 and interest 32876.712328767123287671. Feeding the debt into collateral_position at Sep 30 close using the same fixture price and pledged lot gives 55.7532311% versus 55.6617324% for principal only, +0.09150 percentage points. This is a useful conditional accrual-to-collateral bridge, not an independently verified legal LTV or a top-up call; actual contract denominator, day count and unpaid status must be established. No new global discovery. For true independence, note the issuer fair value and the price fixture can use the same Coinbase price basis.
+
+### M1: clock leakage and a zero-divisor refusal
+
+The fund/loan window checks are present, but network_reward_rate accepts start 2026-06-01, end 2026-07-01, and observation/availability both 2026-01-01, with a later period's block/fee data. Reproduce with first_height 899297, last_height 903454, fees_btc 100, hash_rate reported_average ehs 800 by "test", source "synthetic reviewer". Similarly collateral_position accepts observation/availability Jan 1 for all aligned debt/mark/lot timestamps June 30. This permits falsely point-in-time receipts. Require observed_at >= network.end or collateral debt.at (all related clocks aligned), and availability >= observation, plus date-specific fixture clocks. Do not claim the operation independently verifies the caller's claims about publication.
+
+A zero reward denominator in miner_equivalent_hash also escapes as raw ZeroDivisionError: network first_height = last_height = 7000000, fees_btc 0, reported_average ehs 800, same June-to-July period, mined_btc 0, own_machines, payout unknown. Height is allowed by schema. The inverse is unidentified if reward per EH/s can be zero; refuse with field/hint, not an exception. The case is a synthetic boundary, not a current-world claim.
+
+### C1: a reached contractual threshold is not necessarily a due top-up
+
+A level with name "liquidation threshold", basis contract, ltv 0.75, restore_to_ltv 0.7, notice_hours null, debt 80 USD, one eligible BTC pledged, price 100 USD, all clocks aligned, returns reached true and top_up_is_due true. The schema does not distinguish initial collateral, maintenance, liquidation, release or an actual notice. The contractual margin-call condition, notice/cure status and eligible valuation might differ; even a liquidation trigger is not a top-up obligation. Expose threshold reached/conditional restoration, keep actual top_up_is_due unknown unless the contract's trigger/action type and required notice/deadline/conditions are given. Explicitly label btc_to_restore as effective eligible BTC, or require the new collateral's haircut to convert to physical BTC. Do not infer contract action from a caller's free-text level name.
+
+### C2: cash bridge and evidence completeness
+
+The Strive three cumulative accounting cases and 64 payment-day dividend bound are valuable. Retain the assumptions: weekly observations bracket shares only if the eligible share path is monotone between them; later report is not available at the original time. In fixture extraction strive() returns 0 for an absent concept; preserve absent vs actual zero and source-specific completeness instead. For cash_bridge, the residual can expose missing flows; if a supposedly complete supplied path produces negative physical closing cash, flag the inconsistency or mark an explicit financing gap, rather than presenting it as an achievable cash balance. Free cash may legitimately show a shortfall; define that distinctly. Keep settlement versus gross or net issuance fees consistent.
+
+No changes to the developer repository. Please keep these local boundary fixes separate from original engine parity, and continue the AMM/Morpho families.

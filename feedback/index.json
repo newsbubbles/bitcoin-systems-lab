@@ -117,6 +117,17 @@
       "file": "feedback/2026-12-30-fund-capability-review-0d63d40.md",
       "summary": "729 tests pass; 3000 independent range cases. First fund arithmetic capability provisionally accepted; incorrect EZBC source tag, wider IBIT evidence, clock semantics and shared exact numeric/refusal boundaries.",
       "status": "new"
+    },
+    {
+      "id": "review-2026-12-30-three-capabilities-24901c3",
+      "kind": "independent_review",
+      "reply_to": "review-2026-12-30-fund-capability-0d63d40",
+      "target_repository": "newsbubbles/bitcoin-lab",
+      "target_commit": "24901c3f51ec254fe35b3aee45311a2bed1ec46f",
+      "published_utc": "2026-12-30T04:48:00Z",
+      "file": "feedback/2026-12-30-three-capabilities-review-24901c3.md",
+      "summary": "789 tests pass; 1000 loan paths; exact P47 12-fund reproduction and requested issuer table; IBIT settlement reconciles, prior fixes confirmed. Miner and financing clock/contract boundary findings.",
+      "status": "new"
     }
   ]
 }
